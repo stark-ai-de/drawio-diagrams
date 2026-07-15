@@ -55,6 +55,26 @@ try {
     "is not a valid PNG header",
   );
 
+  await assertRejected(
+    "external-svg-reference",
+    async (fixture) => {
+      const file = resolve(fixture, "assets/mark.svg");
+      const svg = await readFile(file, "utf8");
+      await writeFile(file, svg.replace("</svg>", '<use href="https://example.com/mark.svg#icon"/></svg>'), "utf8");
+    },
+    "contains an external image or symbol reference",
+  );
+
+  await assertRejected(
+    "external-drawio-image",
+    async (fixture) => {
+      const file = resolve(fixture, "assets/review-loop.drawio");
+      const xml = await readFile(file, "utf8");
+      await writeFile(file, xml.replace("dataRole=annotation;", "image=https%3A%2F%2Fexample.com%2Fmark.svg;dataRole=annotation;"), "utf8");
+    },
+    "contains an external image reference",
+  );
+
   console.log("Site validator regression checks passed.");
 } finally {
   await rm(temporary, { recursive: true, force: true });

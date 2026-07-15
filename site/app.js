@@ -35,7 +35,6 @@ function applyTheme(theme, persist = false) {
   if (themeButton) {
     const next = theme === "dark" ? "light" : "dark";
     themeButton.setAttribute("aria-label", `Use ${next} theme`);
-    themeButton.setAttribute("aria-pressed", String(theme === "dark"));
     themeButton.querySelector("span:last-child").textContent = theme === "dark" ? "Light" : "Dark";
   }
 }
@@ -44,7 +43,6 @@ function applyMotion(paused, forcePlay = false) {
   root.classList.toggle("motion-paused", paused);
   root.classList.toggle("motion-forced", forcePlay && !paused);
   if (!motionButton) return;
-  motionButton.setAttribute("aria-pressed", String(paused));
   motionButton.setAttribute("aria-label", paused ? "Play diagram animation" : "Pause diagram animation");
   motionButton.querySelector("span:last-child").textContent = paused ? "Play flow" : "Pause flow";
 }

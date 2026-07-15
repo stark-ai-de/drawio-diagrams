@@ -198,6 +198,14 @@ for (const [name, contents] of text) {
       if (pattern.test(contents)) errors.push(`${name} contains an external runtime dependency`);
     }
   }
+  if (name.endsWith(".svg")) {
+    const externalAsset = /<(?:image|use)\b[^>]+\b(?:href|xlink:href)=["']https?:/i;
+    if (externalAsset.test(contents)) errors.push(`${name} contains an external image or symbol reference`);
+  }
+  if (name.endsWith(".drawio")) {
+    const externalImage = /\bimage=(?:https?:|https?%3A)/i;
+    if (externalImage.test(contents)) errors.push(`${name} contains an external image reference`);
+  }
 }
 
 const requiredCss = [
