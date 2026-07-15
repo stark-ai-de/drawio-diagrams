@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The architecture-first Agent Skill for editable, icon-rich, animated, and deterministically reviewed draw.io diagrams.">
+    <meta name="theme-color" content="#173a77">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="drawio-diagrams — diagrams that survive review">
+    <meta property="og:description" content="Architecture-first content, adaptive design, editable output, and a three-pass review contract.">
+    <meta property="og:url" content="https://stark-ai-de.github.io/drawio-diagrams/">
+    <meta property="og:image" content="https://stark-ai-de.github.io/drawio-diagrams/assets/social-card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://stark-ai-de.github.io/drawio-diagrams/">
+    <link rel="icon" href="/drawio-diagrams/assets/mark.svg" type="image/svg+xml">
+    <link rel="manifest" href="/drawio-diagrams/site.webmanifest">
+    <link rel="stylesheet" href="/drawio-diagrams/styles.css">
+    <title>drawio-diagrams · Diagrams that survive review</title>
+    <script>
+      try {
+        const saved = localStorage.getItem("drawio-theme");
+        document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch {}
+    </script>
+    <script src="/drawio-diagrams/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <a class="brand" href="/drawio-diagrams/" aria-label="drawio-diagrams home">
+        <img src="/drawio-diagrams/assets/mark.svg" alt="" width="40" height="40">
+        <span>drawio-diagrams</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#proof">Proof</a>
+        <a href="#profiles">Profiles</a>
+        <a href="#comparison">Compare</a>
+        <a href="#install">Install</a>
+      </nav>
+      <div class="header-controls" role="group" aria-label="Display controls">
+        <button class="utility-button" type="button" data-motion-toggle aria-label="Pause diagram animation" aria-pressed="false">
+          <span class="control-icon" aria-hidden="true">↝</span>
+          <span>Pause flow</span>
+        </button>
+        <button class="utility-button" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">
+          <span class="control-icon" aria-hidden="true">◐</span>
+          <span>Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Next: v0.4 release candidate</p>
+          <h1 id="hero-title">Diagrams that<br><em>survive review.</em></h1>
+          <p class="hero-lede">Create editable draw.io architecture diagrams with deliberate content, relevant icons, readable flow, adaptive themes, and a deterministic quality gate.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#install">Install the skill</a>
+            <a class="button button-secondary" href="https://github.com/stark-ai-de/agent-skills/tree/main/skills/engineering-workflows/drawio-diagrams">Read the source <span aria-hidden="true">↗</span></a>
+            <a class="button button-tertiary" href="/drawio-diagrams/assets/review-loop.drawio" download>Download demo `.drawio` <span aria-hidden="true">↓</span></a>
+          </div>
+          <ul class="hero-facts">
+            <li><span aria-hidden="true">✓</span> Editable `.drawio` stays the source of truth</li>
+            <li><span aria-hidden="true">✓</span> Icons and semantic flow animation default on</li>
+            <li><span aria-hidden="true">✓</span> Light, dark, and accessibility reviewed</li>
+          </ul>
+        </div>
+
+        <div class="diagram-desk" role="group" aria-label="Animated architecture diagram example">
+          <div class="desk-label">
+            <span>Target / runtime view</span>
+            <span class="review-stamp"><span aria-hidden="true">✓</span> 3 passes</span>
+          </div>
+          <svg class="architecture-diagram" viewBox="0 0 780 520" role="img" aria-labelledby="diagram-title diagram-description">
+            <title id="diagram-title">Reviewed event-driven service architecture</title>
+            <desc id="diagram-description">Users send requests through an edge gateway into an API runtime. The runtime writes events to a stream processed by workers and stored in a database. Telemetry receives operational signals. Directed runtime flows animate unless motion is paused.</desc>
+            <defs>
+              <filter id="node-shadow" x="-20%" y="-20%" width="140%" height="150%">
+                <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#102b50" flood-opacity=".12"/>
+              </filter>
+              <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0l10 5-10 5z" class="marker-blue"/>
+              </marker>
+              <marker id="arrow-coral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0l10 5-10 5z" class="marker-coral"/>
+              </marker>
+            </defs>
+
+            <g class="diagram-zone">
+              <rect x="28" y="72" width="168" height="352" rx="18"/>
+              <text x="50" y="104">ACCESS</text>
+            </g>
+            <g class="diagram-zone">
+              <rect x="220" y="72" width="356" height="352" rx="18"/>
+              <text x="242" y="104">RUNTIME</text>
+            </g>
+            <g class="diagram-zone">
+              <rect x="600" y="72" width="152" height="352" rx="18"/>
+              <text x="622" y="104">OPS</text>
+            </g>
+
+            <g class="diagram-edge structural-edge">
+              <path d="M124 210V306"/>
+              <path d="M476 331H640V210"/>
+            </g>
+            <g class="diagram-edge flow-edge">
+              <path d="M174 160H270" marker-end="url(#arrow-coral)"/>
+              <path d="M386 160H448V272" marker-end="url(#arrow-coral)"/>
+              <path d="M448 331H380" marker-end="url(#arrow-coral)"/>
+              <path d="M322 292V210" marker-end="url(#arrow-blue)"/>
+              <path d="M506 160H632" marker-end="url(#arrow-blue)"/>
+            </g>
+
+            <g class="diagram-node node-access" transform="translate(58 130)" filter="url(#node-shadow)">
+              <rect width="116" height="80" rx="12"/>
+              <circle cx="28" cy="29" r="13" class="icon-disc"/>
+              <path d="M22 29h12M28 23v12" class="icon-line"/>
+              <text x="58" y="33" class="node-title">Client</text>
+              <text x="58" y="54" class="node-meta">Web + app</text>
+            </g>
+            <g class="diagram-node node-access" transform="translate(58 306)" filter="url(#node-shadow)">
+              <rect width="116" height="80" rx="12"/>
+              <circle cx="28" cy="29" r="13" class="icon-disc"/>
+              <path d="M20 29h16m-8-8c7 5 7 11 0 16m0-16c-7 5-7 11 0 16" class="icon-line"/>
+              <text x="58" y="33" class="node-title">Edge</text>
+              <text x="58" y="54" class="node-meta">Auth + route</text>
+            </g>
+            <g class="diagram-node" transform="translate(270 120)" filter="url(#node-shadow)">
+              <rect width="116" height="80" rx="12"/>
+              <circle cx="28" cy="29" r="13" class="icon-disc"/>
+              <path d="M21 25h14m-14 8h14" class="icon-line"/>
+              <text x="58" y="33" class="node-title">API</text>
+              <text x="58" y="54" class="node-meta">Request path</text>
+            </g>
+            <g class="diagram-node node-event" transform="translate(390 292)" filter="url(#node-shadow)">
+              <rect width="116" height="80" rx="12"/>
+              <circle cx="28" cy="29" r="13" class="icon-disc"/>
+              <path d="M20 24h16M20 29h16M20 34h16" class="icon-line"/>
+              <text x="58" y="33" class="node-title">Stream</text>
+              <text x="58" y="54" class="node-meta">Events</text>
+            </g>
+            <g class="diagram-node" transform="translate(264 292)" filter="url(#node-shadow)">
+              <rect width="116" height="80" rx="12"/>
+              <circle cx="28" cy="29" r="13" class="icon-disc"/>
+              <path d="M20 23h16v12H20zm4 16h8" class="icon-line"/>
+              <text x="58" y="33" class="node-title">Workers</text>
+              <text x="58" y="54" class="node-meta">Async jobs</text>
+            </g>
+            <g class="diagram-node node-data" transform="translate(448 120)" filter="url(#node-shadow)">
+              <rect width="116" height="80" rx="12"/>
+              <circle cx="28" cy="29" r="13" class="icon-disc"/>
+              <path d="M20 24c0-5 16-5 16 0v11c0 5-16 5-16 0zm0 0c0 5 16 5 16 0" class="icon-line"/>
+              <text x="58" y="33" class="node-title">Data</text>
+              <text x="58" y="54" class="node-meta">System of record</text>
+            </g>
+            <g class="diagram-node node-ops" transform="translate(620 130)" filter="url(#node-shadow)">
+              <rect width="112" height="80" rx="12"/>
+              <circle cx="28" cy="29" r="13" class="icon-disc"/>
+              <path d="M20 31l5-5 5 4 6-8" class="icon-line"/>
+              <text x="58" y="33" class="node-title">Signals</text>
+              <text x="58" y="54" class="node-meta">SLO + trace</text>
+            </g>
+            <g class="review-note" transform="translate(592 300)">
+              <path d="M0 10l10-10h132v76H0z"/>
+              <text x="16" y="28">INTENTIONAL</text>
+              <text x="16" y="48">IAM internals omitted</text>
+              <text x="16" y="64">to preserve this view.</text>
+            </g>
+          </svg>
+          <div class="desk-legend" role="group" aria-label="Diagram legend">
+            <span><i class="legend-line legend-flow" aria-hidden="true"></i> runtime flow</span>
+            <span><i class="legend-line legend-static" aria-hidden="true"></i> operational signal</span>
+            <span><i class="legend-box" aria-hidden="true"></i> trust boundary</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof-section" id="proof" aria-labelledby="proof-title">
+        <div class="section-heading">
+          <p class="eyebrow">Evidence ledger</p>
+          <h2 id="proof-title">A quality contract you can inspect.</h2>
+          <p>The corpus measures behavior and artifact coverage. It is not presented as a head-to-head win rate.</p>
+        </div>
+        <dl class="proof-ledger">
+          <div>
+            <dt>100</dt>
+            <dd>schema-validated evaluation scenarios spanning creation, editing, routing, themes, safety, and edge cases</dd>
+          </div>
+          <div>
+            <dt>243</dt>
+            <dd>artifact assertion definitions across the render-focused evaluation scenarios</dd>
+          </div>
+          <div>
+            <dt>20</dt>
+            <dd>visual scenarios for PNG, SVG, dark mode, animation, and visual structure</dd>
+          </div>
+        </dl>
+        <a class="text-link" href="https://github.com/stark-ai-de/agent-skills/tree/main/skill-evals/drawio-diagrams">Inspect the eval corpus <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="artifact-section" aria-labelledby="artifact-title">
+        <div class="section-heading">
+          <p class="eyebrow">Real generated artifacts</p>
+          <h2 id="artifact-title">One editable source. Two reviewed modes.</h2>
+          <p>These previews come from the downloadable draw.io source—not from the landing-page illustration. The dark image is a browser capture of the native dark SVG export.</p>
+        </div>
+        <div class="artifact-grid">
+          <figure class="artifact-card artifact-light">
+            <div class="artifact-frame">
+              <img src="/drawio-diagrams/assets/review-loop-light.png" width="1027" height="523" loading="lazy" decoding="async" alt="Light PNG export of the reviewable diagram delivery flow">
+            </div>
+            <figcaption><strong>Light PNG</strong><span>Static semantics, labels, and icons remain complete.</span></figcaption>
+          </figure>
+          <figure class="artifact-card artifact-dark">
+            <div class="artifact-frame">
+              <img src="/drawio-diagrams/assets/review-loop-dark.png" width="1038" height="534" loading="lazy" decoding="async" alt="Dark SVG preview of the same reviewable diagram delivery flow">
+            </div>
+            <figcaption><strong>Dark SVG preview</strong><span>Adaptive colors preserve hierarchy and contrast.</span></figcaption>
+          </figure>
+        </div>
+        <a class="text-link" href="/drawio-diagrams/assets/review-loop.drawio" download>Inspect the editable `.drawio` source <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="content-gate" aria-labelledby="content-title">
+        <div class="section-heading section-heading-tight">
+          <p class="eyebrow">Architecture content gate</p>
+          <h2 id="content-title">The diagram starts with a decision, not an inventory.</h2>
+        </div>
+        <div class="gate-board">
+          <article class="gate-column gate-keep">
+            <h3 class="gate-label"><span aria-hidden="true">✓</span> Keep what answers the view</h3>
+            <ul>
+              <li><strong>One stakeholder question</strong><span>Who needs to understand what?</span></li>
+              <li><strong>One abstraction level</strong><span>Context, container, component, or deployment</span></li>
+              <li><strong>Relevant runtime paths</strong><span>Requests, events, data, and failure behavior</span></li>
+              <li><strong>Operational truth</strong><span>Trust boundaries, state, ownership, and target status</span></li>
+            </ul>
+          </article>
+          <article class="gate-column gate-cut">
+            <h3 class="gate-label"><span aria-hidden="true">×</span> Cut what obscures it</h3>
+            <ul>
+              <li><strong>Every service in the estate</strong><span>Inventory belongs in a linked detail view</span></li>
+              <li><strong>Mixed current and target state</strong><span>Separate pages or mark transitions explicitly</span></li>
+              <li><strong>Decorative motion</strong><span>Only directed semantic flow should move</span></li>
+              <li><strong>Invisible assumptions</strong><span>List intentional omissions at hand-off</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="review-section" aria-labelledby="review-title">
+        <div class="section-heading">
+          <p class="eyebrow">Bounded self-review</p>
+          <h2 id="review-title">Three passes before hand-off.</h2>
+        </div>
+        <ol class="review-rail">
+          <li>
+            <span class="pass-number">01</span>
+            <div><h3>Meaning</h3><p>Question, scope, abstraction, state, scenarios, and omissions.</p></div>
+          </li>
+          <li>
+            <span class="pass-number">02</span>
+            <div><h3>Composition</h3><p>Hierarchy, spacing, edge rails, labels, fan-out, and icon coverage.</p></div>
+          </li>
+          <li>
+            <span class="pass-number">03</span>
+            <div><h3>Artifact</h3><p>XML preflight, lint, diagram rules, light/dark, exports, and accessibility.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="profiles-section" id="profiles" aria-labelledby="profiles-title">
+        <div class="section-heading">
+          <p class="eyebrow">Bounded design profiles</p>
+          <h2 id="profiles-title">A visual system for the audience—not a style lottery.</h2>
+          <p>The technical profile stays default. Expressive profiles remain constrained by the same readability and semantic rules.</p>
+        </div>
+        <div class="profile-grid">
+          <article class="profile-card profile-technical">
+            <div class="profile-preview" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
+            <p class="profile-use">Engineering default</p><h3>Technical</h3><p>Quiet geometry and adaptive semantic accents.</p>
+          </article>
+          <article class="profile-card profile-operator">
+            <div class="profile-preview" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
+            <p class="profile-use">Operations</p><h3>Operator grid</h3><p>Dense status context with explicit zones and signals.</p>
+          </article>
+          <article class="profile-card profile-isometric">
+            <div class="profile-preview" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
+            <p class="profile-use">Executive overview</p><h3>Isometric air</h3><p>Spatial depth without sacrificing labels or routes.</p>
+          </article>
+          <article class="profile-card profile-neon">
+            <div class="profile-preview" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
+            <p class="profile-use">Live systems</p><h3>Neon hub</h3><p>High-energy topology for screens and demos.</p>
+          </article>
+          <article class="profile-card profile-aurora">
+            <div class="profile-preview" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
+            <p class="profile-use">Narrative</p><h3>Aurora story</h3><p>Layered gradients for guided architectural journeys.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="comparison-section" id="comparison" aria-labelledby="comparison-title">
+        <div class="section-heading">
+          <p class="eyebrow">Honest comparison · audited 2026-07-15</p>
+          <h2 id="comparison-title">Choose the contract that fits the work.</h2>
+          <p>Agents365 is broader in import/export automation. drawio-diagrams is deliberately optimized for architecture content, adaptive visual quality, and robust editable hand-off.</p>
+        </div>
+        <p class="table-hint">Swipe horizontally to compare both skill contracts <span aria-hidden="true">→</span></p>
+        <div class="table-scroll" tabindex="0" aria-label="Scrollable skill comparison table">
+          <table>
+            <caption>Documented capabilities at the pinned audit date; not benchmark win rates.</caption>
+            <thead>
+              <tr><th scope="col">Decision</th><th scope="col">drawio-diagrams</th><th scope="col">Agents365 drawio-skill</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Best fit</th><td>Architecture quality and reviewable, editable hand-off</td><td>Broad transformation and import/export automation</td></tr>
+              <tr><th scope="row">Content model</th><td>Question, audience, view, abstraction, state, scenarios, omissions</td><td>Eleven documented families; dedicated generators for selected paths such as sequence and C4</td></tr>
+              <tr><th scope="row">Review contract</th><td>Strict XML preflight, lint, diagram rules, and up to three targeted render cycles</td><td>PNG inspection and a documented targeted refinement loop</td></tr>
+              <tr><th scope="row">Visual system</th><td>Adaptive light/dark default, five bounded profiles, icon-first coverage</td><td>Semantic colors, style presets, and large shape/logo catalogs</td></tr>
+              <tr><th scope="row">Tool shape</th><td>Focused six-script helper set; direct XML works without Desktop</td><td>Broad Python helper suite; some paths use Desktop or Graphviz</td></tr>
+              <tr><th scope="row">Evidence</th><td>100 schema-validated evaluation scenarios, including 20 visual scenarios with 243 artifact assertion definitions; corpus coverage only</td><td>Project-reported capability and test counts at the pinned revision</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="benchmark-protocol" aria-labelledby="benchmark-title">
+          <div>
+            <p class="eyebrow">Benchmark status · protocol ready</p>
+            <h3 id="benchmark-title">A fair benchmark is ready to run.</h3>
+            <p><strong>No result yet.</strong> The comparison above audits documented contracts. The held-out benchmark runs only after both candidate revisions are frozen.</p>
+          </div>
+          <dl>
+            <div><dt>12 neutral held-out tasks</dt><dd>Authored after both skill commits are frozen—not reused from the eval corpus</dd></div>
+            <div><dt>3 trials per skill</dt><dd>Identical model and tools, context envelope, and time budget</dd></div>
+            <div><dt>Blind paired review</dt><dd>All artifacts published with semantic, editability, readability, and verification scores</dd></div>
+          </dl>
+        </aside>
+        <div class="comparison-links">
+          <a class="text-link" href="https://github.com/stark-ai-de/agent-skills/tree/main/skill-evals/drawio-diagrams">Inspect the eval method and cases <span aria-hidden="true">↗</span></a>
+          <a class="text-link text-link-muted" href="https://github.com/Agents365-ai/drawio-skill/tree/9f52925770334e9bd2794e40a7fa64c234e9f545">Open the pinned competitor revision <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="install-section" id="install" aria-labelledby="install-title">
+        <div class="install-copy">
+          <p class="eyebrow">Install from the canonical source</p>
+          <h2 id="install-title">Put better diagrams in the loop.</h2>
+          <p>Install the public skill, then ask your agent for an editable architecture diagram. The v0.4 candidate defaults to animation and icons while keeping both user-configurable.</p>
+          <p class="release-note"><strong>Release note:</strong> v0.4 is not published yet. This command installs the latest version currently available in the Agent Skills catalog.</p>
+        </div>
+        <div class="command-panel">
+          <div class="command-bar"><span>Terminal</span><span>Agent Skills CLI</span></div>
+          <div class="command-row">
+            <code>npx skills@latest add stark-ai-de/agent-skills --skill drawio-diagrams</code>
+            <button type="button" class="copy-button" data-copy="npx skills@latest add stark-ai-de/agent-skills --skill drawio-diagrams" aria-label="Copy install command">
+              <span aria-hidden="true">⧉</span><span>Copy</span>
+            </button>
+          </div>
+          <p class="copy-feedback" data-copy-feedback aria-live="polite"></p>
+        </div>
+        <div class="install-links">
+          <a href="https://github.com/stark-ai-de/agent-skills/tree/main/skills/engineering-workflows/drawio-diagrams">Skill source <span aria-hidden="true">↗</span></a>
+          <a href="https://stark-ai-de.github.io/agent-skills/skills/drawio-diagrams/">Agent Skills catalog <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/stark-ai-de/agent-skills/tree/main/skill-evals/drawio-diagrams">Eval method <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><img src="/drawio-diagrams/assets/mark.svg" alt="" width="32" height="32"><span>drawio-diagrams</span></div>
+      <p>Independent Pages site. Canonical skill source remains in <a href="https://github.com/stark-ai-de/agent-skills">stark-ai-de/agent-skills</a>.</p>
+    </footer>
+  </body>
+</html>

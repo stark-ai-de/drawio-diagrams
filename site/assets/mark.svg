@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">drawio-diagrams mark</title>
+  <desc id="desc">Three connected diagram nodes on blueprint paper.</desc>
+  <rect width="64" height="64" rx="14" fill="#173a77"/>
+  <path d="M18 20h13v12H18zm18 13h13v12H36zM18 43h13v7H18z" fill="#f6f8f5" stroke="#9ed8cf" stroke-width="2"/>
+  <path d="M31 26h7v12m-7 8h5" fill="none" stroke="#ff735f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

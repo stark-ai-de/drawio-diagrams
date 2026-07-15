@@ -1,0 +1,18 @@
+{
+  "name": "@stark-ai-de/drawio-diagrams-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent GitHub Pages site for the drawio-diagrams Agent Skill",
+  "license": "Apache-2.0",
+  "homepage": "https://stark-ai-de.github.io/drawio-diagrams/",
+  "repository": "github:stark-ai-de/drawio-diagrams",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/validate-site.mjs site && node scripts/validate-site-regressions.mjs",
+    "build": "node scripts/build-site.mjs",
+    "check": "npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,49 @@
+<mxfile host="app.diagrams.net" modified="2026-07-15T00:00:00.000Z" agent="drawio-diagrams" version="0.4-release-candidate">
+  <diagram id="review-loop" name="Review loop">
+    <mxGraphModel adaptiveColors="auto" iconMode="icon-first" dx="1200" dy="720" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Reviewable diagram delivery" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=24;fontStyle=1;fontColor=light-dark(#14263F,#EDF4FF);dataRole=annotation;" vertex="1" parent="1">
+          <mxGeometry x="56" y="48" width="760" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Intent → model → draw → validate → deliver" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Courier New;fontSize=12;fontColor=light-dark(#52637A,#AABBD0);dataRole=annotation;" vertex="1" parent="1">
+          <mxGeometry x="56" y="88" width="760" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="intent" value="Intent&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;question + audience&lt;/font&gt;" style="shape=ellipse;whiteSpace=wrap;html=1;aspect=fixed;align=center;verticalAlign=middle;fillColor=light-dark(#DFF4EF,#183F41);strokeColor=light-dark(#137A6B,#79D8CA);fontColor=light-dark(#123B36,#EDFDFC);fontFamily=Helvetica;fontSize=15;fontStyle=1;strokeWidth=2;dataRole=component;designProfile=technical;" vertex="1" parent="1">
+          <mxGeometry x="64" y="216" width="144" height="144" as="geometry"/>
+        </mxCell>
+        <mxCell id="model" value="Model&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;scope + semantics&lt;/font&gt;" style="shape=mxgraph.flowchart.document;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=light-dark(#E7EEFF,#1D315F);strokeColor=light-dark(#2454B8,#9BBCFF);fontColor=light-dark(#152B59,#F1F5FF);fontFamily=Helvetica;fontSize=15;fontStyle=1;strokeWidth=2;dataRole=component;designProfile=technical;" vertex="1" parent="1">
+          <mxGeometry x="264" y="218" width="152" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="draw" value="Draw&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;editable + icon-first&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=bottom;spacingBottom=12;container=1;collapsible=0;recursiveResize=0;fillColor=light-dark(#FFFFFF,#142238);strokeColor=light-dark(#173A77,#9BBCFF);fontColor=light-dark(#14263F,#EDF4FF);fontFamily=Helvetica;fontSize=15;fontStyle=1;strokeWidth=2;dataRole=component;designProfile=technical;" vertex="1" parent="1">
+          <mxGeometry x="472" y="224" width="144" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="draw-icon" value="" style="shape=mxgraph.networks2.application;whiteSpace=wrap;html=1;fillColor=light-dark(#E7EEFF,#1D315F);strokeColor=light-dark(#173A77,#9BBCFF);strokeWidth=1.5;dataRole=icon;" vertex="1" parent="draw">
+          <mxGeometry x="48" y="10" width="48" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="validate" value="Validate&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;XML + rules + render&lt;/font&gt;" style="shape=rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=light-dark(#FFF1EF,#55231F);strokeColor=light-dark(#C53D33,#FF9C91);fontColor=light-dark(#5A211C,#FFF4F2);fontFamily=Helvetica;fontSize=15;fontStyle=1;strokeWidth=2;dataRole=component;designProfile=technical;" vertex="1" parent="1">
+          <mxGeometry x="672" y="208" width="160" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="deliver" value="Deliver&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;source + status&lt;/font&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;align=center;verticalAlign=middle;fillColor=light-dark(#EAF0F2,#182A42);strokeColor=light-dark(#49647A,#AABBD0);fontColor=light-dark(#14263F,#EDF4FF);fontFamily=Helvetica;fontSize=15;fontStyle=1;strokeWidth=2;dataRole=component;designProfile=technical;" vertex="1" parent="1">
+          <mxGeometry x="888" y="224" width="168" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-intent-model" value="content gate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#E64F43,#FF7B6D);fontColor=light-dark(#5A211C,#FFF4F2);labelBackgroundColor=light-dark(#F4F7F6,#0D1725);fontSize=11;dataRole=process-flow;flowAnimation=1;" edge="1" parent="1" source="intent" target="model">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-18" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-model-draw" value="semantic plan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#E64F43,#FF7B6D);fontColor=light-dark(#5A211C,#FFF4F2);labelBackgroundColor=light-dark(#F4F7F6,#0D1725);fontSize=11;dataRole=process-flow;flowAnimation=1;" edge="1" parent="1" source="model" target="draw">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-18" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-draw-validate" value="artifact" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#E64F43,#FF7B6D);fontColor=light-dark(#5A211C,#FFF4F2);labelBackgroundColor=light-dark(#F4F7F6,#0D1725);fontSize=11;dataRole=process-flow;flowAnimation=1;" edge="1" parent="1" source="draw" target="validate">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-18" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-validate-deliver" value="verified hand-off" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#245EDB,#7CA8FF);fontColor=light-dark(#152B59,#F1F5FF);labelBackgroundColor=light-dark(#F4F7F6,#0D1725);fontSize=11;dataRole=process-flow;flowAnimation=1;" edge="1" parent="1" source="validate" target="deliver">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-18" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Animation is attached only to directed process edges. The editable XML remains complete when motion is unavailable." style="shape=note;whiteSpace=wrap;html=1;size=18;fillColor=light-dark(#DFF4EF,#183F41);strokeColor=light-dark(#137A6B,#79D8CA);fontColor=light-dark(#123B36,#EDFDFC);fontFamily=Helvetica;fontSize=12;align=left;verticalAlign=middle;spacing=12;dataRole=annotation;" vertex="1" parent="1">
+          <mxGeometry x="344" y="448" width="432" height="96" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

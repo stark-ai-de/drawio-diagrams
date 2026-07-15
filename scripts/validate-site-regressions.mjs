@@ -1,0 +1,61 @@
+import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { spawnSync } from "node:child_process";
+
+const root = resolve(import.meta.dirname, "..");
+const source = resolve(root, "site");
+const validator = resolve(root, "scripts/validate-site.mjs");
+const temporary = await mkdtemp(join(tmpdir(), "drawio-site-validator-"));
+
+async function assertRejected(name, mutate, expectedMessage) {
+  const fixture = resolve(temporary, name);
+  await cp(source, fixture, { recursive: true });
+  await mutate(fixture);
+  const result = spawnSync(process.execPath, [validator, fixture], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;
+  if (result.status === 0) throw new Error(`${name}: malformed site unexpectedly passed\n${output}`);
+  if (!output.includes(expectedMessage)) {
+    throw new Error(`${name}: expected ${JSON.stringify(expectedMessage)}\n${output}`);
+  }
+}
+
+try {
+  await assertRejected(
+    "broken-html",
+    async (fixture) => {
+      const file = resolve(fixture, "index.html");
+      const html = await readFile(file, "utf8");
+      await writeFile(file, html.replace("</main>", "</div>"), "utf8");
+    },
+    "mismatched closing tag",
+  );
+
+  await assertRejected(
+    "broken-drawio",
+    async (fixture) => {
+      const file = resolve(fixture, "assets/review-loop.drawio");
+      const xml = await readFile(file, "utf8");
+      await writeFile(file, xml.replace("</mxfile>", "</diagram>"), "utf8");
+    },
+    "mismatched closing tag",
+  );
+
+  await assertRejected(
+    "broken-png",
+    async (fixture) => {
+      const file = resolve(fixture, "assets/review-loop-dark.png");
+      const png = await readFile(file);
+      png[0] = 0;
+      await writeFile(file, png);
+    },
+    "is not a valid PNG header",
+  );
+
+  console.log("Site validator regression checks passed.");
+} finally {
+  await rm(temporary, { recursive: true, force: true });
+}

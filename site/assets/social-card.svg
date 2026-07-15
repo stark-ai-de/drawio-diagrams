@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">drawio-diagrams — diagrams that survive review</title>
+  <desc id="desc">A blueprint-style architecture diagram with connected services and review marks.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#d5dfec" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0l10 5-10 5z" fill="#ff735f"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="630" fill="#f4f7f6"/>
+  <rect x="585" width="615" height="630" fill="url(#grid)"/>
+  <path d="M0 0h22v630H0z" fill="#173a77"/>
+  <g font-family="Arial, sans-serif" fill="#14263f">
+    <text x="90" y="144" font-family="Arial Narrow, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="4">DRAWIO-DIAGRAMS</text>
+    <text x="90" y="250" font-family="Arial Narrow, Arial, sans-serif" font-size="72" font-weight="800">Diagrams that</text>
+    <text x="90" y="330" font-family="Arial Narrow, Arial, sans-serif" font-size="72" font-weight="800">survive review.</text>
+    <text x="94" y="389" font-size="24" fill="#52637a">Architecture-first. Editable. Verified.</text>
+  </g>
+  <g fill="#fff" stroke="#173a77" stroke-width="3">
+    <rect x="655" y="136" width="172" height="92" rx="12"/>
+    <rect x="918" y="136" width="172" height="92" rx="12"/>
+    <rect x="786" y="350" width="172" height="92" rx="12"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#14263f" text-anchor="middle">
+    <text x="741" y="190">Edge</text>
+    <text x="1004" y="190">Runtime</text>
+    <text x="872" y="404">Data</text>
+  </g>
+  <g fill="none" stroke="#ff735f" stroke-width="5" marker-end="url(#arrow)">
+    <path d="M827 182h85"/>
+    <path d="M1004 228v66q0 24-24 24h-93v26"/>
+  </g>
+  <circle cx="1100" cy="512" r="48" fill="#9ed8cf"/>
+  <path d="M1078 512l14 14 31-34" fill="none" stroke="#173a77" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

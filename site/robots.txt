@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stark-ai-de.github.io/drawio-diagrams/sitemap.xml
