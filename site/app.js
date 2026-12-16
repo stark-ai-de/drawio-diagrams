@@ -80,9 +80,12 @@ async function copyText(value) {
   field.style.position = "fixed";
   field.style.opacity = "0";
   document.body.append(field);
-  field.select();
-  document.execCommand("copy");
-  field.remove();
+  try {
+    field.select();
+    if (!document.execCommand("copy")) throw new Error("Copy was rejected");
+  } finally {
+    field.remove();
+  }
 }
 
 for (const button of copyButtons) {

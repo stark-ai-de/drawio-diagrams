@@ -3,6 +3,41 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
+import assert from "node:assert/strict";
+import vm from "node:vm";
+
+const app = await readFile(new URL("../site/app.js", import.meta.url), "utf8");
+for (const outcome of [false, new Error("blocked"), true]) {
+  const marker = {};
+  const feedback = {};
+  const media = { matches: false, addEventListener() {} };
+  let click;
+  let attached = false;
+  const button = {
+    dataset: { copy: "fixture command" },
+    classList: { add() {} },
+    querySelector() { return marker; },
+    addEventListener(_, handler) { click = handler; },
+  };
+  const field = {
+    style: {}, setAttribute() {}, select() {},
+    remove() { attached = false; },
+  };
+  const document = {
+    documentElement: { dataset: {}, style: {}, classList: { toggle() {} } },
+    querySelector(selector) { return selector === "[data-copy-feedback]" ? feedback : null; },
+    querySelectorAll() { return [button]; },
+    createElement() { return field; },
+    body: { append() { attached = true; } },
+    execCommand() { if (outcome instanceof Error) throw outcome; return outcome; },
+  };
+  vm.runInNewContext(app, { document, navigator: {},
+    window: { matchMedia: () => media, setTimeout() {} } });
+  await click();
+  assert.equal(marker.textContent === "Copied", outcome === true, "copy fallback must report rejection");
+  assert.equal(attached, false, "copy fallback must remove its field even on rejection");
+}
+
 const root = resolve(import.meta.dirname, "..");
 const source = resolve(root, "site");
 const validator = resolve(root, "scripts/validate-site.mjs");
